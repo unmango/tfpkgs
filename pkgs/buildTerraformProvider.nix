@@ -50,6 +50,8 @@ lib.makeOverridable (
     // {
       pname = repo;
       inherit version modules;
+      # The Go cache needs import-from-derivation, which collection-ci can't evaluate.
+      disableGoCache = true;
 
       src = fetcher {
         name = "source-${rev}";
