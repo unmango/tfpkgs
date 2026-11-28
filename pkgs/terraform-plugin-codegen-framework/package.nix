@@ -11,7 +11,7 @@ in
 buildGoApplication {
   pname = "terraform-plugin-codegen-framework";
   inherit version;
-  # The Go cache env is import-from-derivation, which collection-ci cannot evaluate.
+  # The Go cache needs import-from-derivation, which collection-ci can't evaluate.
   disableGoCache = true;
 
   src = fetchFromGitHub {
