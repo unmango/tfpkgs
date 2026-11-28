@@ -4,16 +4,28 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "41 7 * * 1"
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    runs-on: thecluster
+  collection:
+    uses: unmango/ci/.github/workflows/collection-ci.yml@30ae545a17dc3cd88663c8d0aa92ae374b62779c
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: write
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+  required:
+    needs: [collection]
+    if: always() && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions: {}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: unmango/actions/setup-nix@389dda3b9e44477f790e76d5474b700c1bb9b82d # v1.3.0
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      # `checks` contains every package, so this builds the whole package set.
-      - run: nix flake check --print-build-logs
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"

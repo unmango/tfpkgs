@@ -75,6 +75,12 @@
             ];
           };
 
+          # Only .nix files, so a docs-only change leaves the check's drv unchanged and CI builds nothing.
+          treefmt.projectRoot = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.fileFilter (file: file.hasExt "nix") ./.;
+          };
+
           treefmt.programs = {
             deadnix.enable = true;
             nixfmt.enable = true;
