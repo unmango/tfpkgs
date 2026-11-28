@@ -11,6 +11,8 @@ in
 buildGoApplication {
   pname = "terraform-backend-git";
   inherit version;
+  # The Go cache env is import-from-derivation, which collection-ci cannot evaluate.
+  disableGoCache = true;
 
   src = fetchFromGitHub {
     owner = "plumber-cd";
