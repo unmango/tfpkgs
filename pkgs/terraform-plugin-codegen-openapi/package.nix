@@ -11,6 +11,8 @@ in
 buildGoApplication {
   pname = "terraform-plugin-codegen-openapi";
   inherit version;
+  # The Go cache needs import-from-derivation, which collection-ci can't evaluate.
+  disableGoCache = true;
 
   src = fetchFromGitHub {
     owner = "hashicorp";

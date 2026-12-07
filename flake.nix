@@ -75,6 +75,12 @@
             ];
           };
 
+          # Only .nix files, so a docs-only change rebuilds nothing.
+          treefmt.projectRoot = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.fileFilter (file: file.hasExt "nix") ./.;
+          };
+
           treefmt.programs = {
             deadnix.enable = true;
             nixfmt.enable = true;
