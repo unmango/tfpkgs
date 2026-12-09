@@ -7,8 +7,8 @@
 buildTerraformProvider {
   namespace = "gitlabhq";
   name = "gitlab";
-  version = "19.4.0";
-  hash = "sha256-sbO2xIWni2h6i3/qSZySPk6CVFlcb/lG/q7hMyYtfjs=";
+  version = "19.6.0";
+  hash = "sha256-0eaZOeu/+b1OIVeRR0iG8oDYUxRTjGKv2faEgpoBHUQ=";
   modules = ./gomod2nix.toml;
   license = "MPL-2.0";
 
