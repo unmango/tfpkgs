@@ -78,6 +78,13 @@ Unset ones fall back to `TF_BACKEND_GIT_*` environment variables or a `terraform
 
 The backend writes `git_http_backend.auto.tf` to the working directory, so run the wrapper from the configuration directory rather than using `-chdir`.
 
+## Versioning
+
+Releases are cut by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages.
+The repository version carries little meaning: each package tracks its own upstream version, and a release only marks that packages were added, updated, or fixed.
+A minor bump does not imply compatibility for any package, and a patch bump can still move a provider across a major upstream version.
+Pin a tag or a commit in `flake.lock` for reproducibility, and read the package versions to learn what changed.
+
 ## Adding a provider
 
 Create `pkgs/terraform-provider-<name>/package.nix`, in a directory named for the attribute you want:
