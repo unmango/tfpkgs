@@ -37,10 +37,13 @@ Providers:
 | --- | --- |
 | `terraform-provider-bitbucket` | [DrFaust92/terraform-provider-bitbucket](https://github.com/DrFaust92/terraform-provider-bitbucket) |
 | `terraform-provider-forgejo` | [svalabs/terraform-provider-forgejo](https://github.com/svalabs/terraform-provider-forgejo) |
+| `terraform-provider-git` | [UnstoppableMango/terraform-provider-git](https://github.com/UnstoppableMango/terraform-provider-git) |
 | `terraform-provider-gitea` | [go-gitea/terraform-provider-gitea](https://github.com/go-gitea/terraform-provider-gitea) |
 | `terraform-provider-github` | [integrations/terraform-provider-github](https://github.com/integrations/terraform-provider-github) |
 | `terraform-provider-gitlab` | [gitlab-org/terraform-provider-gitlab](https://gitlab.com/gitlab-org/terraform-provider-gitlab) |
-| `terraform-provider-pfsense` | [marshallford/terraform-provider-pfsense](https://github.com/marshallford/terraform-provider-pfsense) |
+| `terraform-provider-netgear` | [unmango/terraform-provider-netgear](https://github.com/unmango/terraform-provider-netgear) |
+| `terraform-provider-pfsense` | [UnstoppableMango/terraform-provider-pfsense](https://github.com/UnstoppableMango/terraform-provider-pfsense) |
+| `terraform-provider-pfsense-marshallford` | [marshallford/terraform-provider-pfsense](https://github.com/marshallford/terraform-provider-pfsense) |
 | `terraform-provider-sops` | [carlpett/terraform-provider-sops](https://github.com/carlpett/terraform-provider-sops) |
 
 Code generation tools from the [Terraform plugin codegen](https://developer.hashicorp.com/terraform/plugin/code-generation) toolchain:
